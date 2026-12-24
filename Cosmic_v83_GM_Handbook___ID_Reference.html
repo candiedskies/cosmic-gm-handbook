@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="sticker">
+  <title>Cosmic v83 MapleStory — GM Command &amp; ID Handbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      /* Warm Parchment & MapleStory Sticker Palette */
+      --background: #fbf5e6;
+      --surface-container-low: #fffdf7;
+      --surface-container: #f4ead2;
+      --surface-container-high: #eadbbd;
+
+      /* High-Contrast Ink */
+      --on-surface: #231810;
+      --on-surface-variant: #5e4c3c;
+
+      /* Rules & Outlines */
+      --outline: #9e876e;
+      --outline-variant: #dfd0b4;
+
+      /* MapleStory Accents: Maple Orange, Leaf Green, Sky Blue */
+      --primary: #d94e06;
+      --on-primary: #ffffff;
+      --primary-container: #ffd8bd;
+      --on-primary-container: #3a1400;
+      --secondary: #1e7c38;
+      --on-secondary: #ffffff;
+      --secondary-container: #cef0d6;
+      --on-secondary-container: #0c3517;
+      --tertiary: #0284c7;
+      --tertiary-container: #d3eefc;
+      --on-tertiary-container: #07324b;
+      --error: #c53030;
+      --on-error: #ffffff;
+
+      /* Semantic & Data */
+      --positive: #1e7c38;
+      --warning: #b45309;
+      --focus: #d94e06;
+      --data-1: #d94e06;
+      --data-2: #1e7c38;
+      --data-3: #0284c7;
+      --data-4: #8c4b14;
+      --data-context: #c9b99c;
+
+      /* Typography */
+      --font-headline: 'DM Sans', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      --display-size: clamp(1.65rem, 1.3rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.2rem, 1.08rem + 0.45vw, 1.45rem);
+      --subhead-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.15rem);
+      --body-size: clamp(0.9375rem, 0.91rem + 0.12vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape & Tinted Sticker Shadows */
+      --rounded: 1.125rem;
+      --rounded-lg: 1.625rem;
+      --rounded-full: 9999px;
+
+      --shadow-orange: 0 5px 16px rgb(217 78 6 / 0.16), 0 2px 0 rgb(217 78 6 / 0.22);
+      --shadow-green: 0 5px 16px rgb(30 124 56 / 0.16), 0 2px 0 rgb(30 124 56 / 0.22);
+      --shadow-sky: 0 5px 16px rgb(2 132 199 / 0.16), 0 2px 0 rgb(2 132 199 / 0.22);
+      --shadow-orange-deep: 0 9px 24px rgb(217 78 6 / 0.28), 0 3px 0 rgb(217 78 6 / 0.34);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.25rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+      --pop-scale: scale(1.03);
+      --lift: translateY(-3px);
+
+      /* Sprite Colors */
+      --sprite-orange: #ff7b1c;
+      --sprite-orange-dark: #c84b00;
+      --sprite-green: #45b95b;
+      --sprite-green-dark: #1d6f30;
+      --sprite-blue: #38bdf8;
+      --sprite-blue-dark: #0369a1;
+      --sprite-gold: #f5b700;
+      --sprite-gold-dark: #a66c00;
+      --sprite-purple: #a855f7;
+      --sprite-cream: #fff7df;
+      --sprite-ink: #231810;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #171411;
+      --surface-container-low: #231e19;
+      --surface-container: #2e2720;
+      --surface-container-high: #3b3228;
+
+      --on-surface: #f7efe2;
+      --on-surface-variant: #cbbba4;
+
+      --outline: #6c5d4c;
+      --outline-variant: #3e3429;
+
+      --primary: #ff8438;
+      --on-primary: #241002;
+      --primary-container: #5c2808;
+      --on-primary-container: #ffe0c7;
+      --secondary: #53c972;
+      --on-secondary: #082610;
+      --secondary-container: #154523;
+      --on-secondary-container: #ccf5d6;
+      --tertiary: #4cc2ff;
+      --tertiary-container: #0c3d59;
+      --on-tertiary-container: #d3eefc;
+      --error: #f87171;
+      --on-error: #2b0909;
+
+      --positive: #53c972;
+      --warning: #fbbf24;
+      --focus: #ff8438;
+
+      --shadow-orange: 0 6px 18px rgb(255 132 56 / 0.22), 0 2px 0 rgb(255 132 56 / 0.3);
+      --shadow-green: 0 6px 18px rgb(83 201 114 / 0.22), 0 2px 0 rgb(83 201 114 / 0.3);
+      --shadow-sky: 0 6px 18px rgb(76 194 255 / 0.22), 0 2px 0 rgb(76 194 255 / 0.3);
+      --shadow-orange-deep: 0 10px 26px rgb(255 132 56 / 0.35), 0 3px 0 rgb(255 132 56 / 0.42);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-tap-highlight-color: transparent;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-md);
+      padding-bottom: 5.5rem;
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Hero Header */
+    .hero-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-orange);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .hero-title-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .kicker-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+    .kicker-green {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    h1.display {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--on-surface);
+    }
+    h1.display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .hero-sub {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      font-size: var(--body-size);
+    }
+
+    /* Buttons & Pills */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: var(--body-size);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn:hover { transform: var(--pop-scale); }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-orange);
+    }
+    .btn-primary:hover { box-shadow: var(--shadow-orange-deep); }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-green);
+    }
+    .btn-ghost {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      box-shadow: 0 2px 0 var(--outline-variant);
+    }
+    .btn-ghost:hover { background: var(--surface-container-high); }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    /* KPI Summary Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-orange);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .kpi-card:nth-child(3n+2) { box-shadow: var(--shadow-green); }
+    .kpi-card:nth-child(3n+3) { box-shadow: var(--shadow-sky); }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-size: 1.5rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+    }
+    .kpi-value.accent-orange { color: var(--primary); }
+    .kpi-value.accent-green { color: var(--secondary); }
+    .kpi-caption {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Control Deck (Search, Target IGN, Scope Toggle) */
+    .control-deck {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .control-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .input-pill {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .input-pill:focus {
+      outline: none;
+      background: var(--surface-container-low);
+      box-shadow: 0 0 0 3px var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Segmented Scope Toggle */
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-container-high);
+      padding: 4px;
+      border-radius: var(--rounded-full);
+      gap: 4px;
+      min-height: 44px;
+      align-items: center;
+    }
+    .seg-btn {
+      min-height: 36px;
+      padding: 0 var(--space-md);
+      border: none;
+      border-radius: var(--rounded-full);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-bounce),
+                  color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce);
+    }
+    .seg-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-orange);
+    }
+
+    /* Category Tabs & Sub-filter Chips */
+    .cat-strip {
+      display: flex;
+      gap: var(--space-sm);
+      overflow-x: auto;
+      padding: var(--space-xs) 2px var(--space-sm);
+      scrollbar-width: thin;
+    }
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: none;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgb(0 0 0 / 0.06);
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .cat-pill:hover { transform: var(--pop-scale); }
+    .cat-pill.active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-green);
+    }
+    .cat-count {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+    .cat-pill.active .cat-count {
+      background: var(--on-secondary);
+      color: var(--secondary);
+    }
+
+    .subfilter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .sub-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .sub-chip:hover { transform: var(--pop-scale); }
+    .sub-chip.active {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary);
+    }
+
+    /* Main Workspace Split: Catalog + Pinned Tray */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Catalog Cards Grid */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(275px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .entry-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-orange);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: space-between;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .entry-card:nth-child(3n+2) { box-shadow: var(--shadow-green); }
+    .entry-card:nth-child(3n+3) { box-shadow: var(--shadow-sky); }
+    .entry-card:hover { transform: var(--lift); }
+
+    .entry-head {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .sprite-well {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.06);
+    }
+    .entry-meta {
+      display: grid;
+      gap: 2px;
+      flex: 1;
+    }
+    .entry-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+    .id-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+      font-variant-numeric: tabular-nums;
+    }
+    .cat-tag {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+    }
+    .entry-title {
+      margin: 2px 0 0;
+      font-weight: 800;
+      font-size: 1.02rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .entry-desc {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+    .cmd-preview {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      word-break: break-all;
+    }
+    .entry-actions {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: center;
+      padding-top: var(--space-xs);
+    }
+    .entry-actions .btn { flex: 1; }
+    .pin-btn {
+      flex: 0 0 44px !important;
+      width: 44px;
+      padding: 0;
+    }
+    .pin-btn.pinned {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Rules Panel (Gender / Hair / Face / Job Hierarchy) */
+    .rules-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-green);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .rules-title {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .swatch-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .swatch-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .hair-calc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    /* Pinned & Copied Drawer / Sidebar */
+    .pinned-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-green);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      position: sticky;
+      top: var(--space-md);
+    }
+    .pinned-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .pinned-title {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .pinned-list {
+      display: grid;
+      gap: var(--space-sm);
+      max-height: 55vh;
+      overflow-y: auto;
+    }
+    .pinned-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .pinned-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .pinned-item-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .pinned-item-code {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--primary);
+      word-break: break-all;
+    }
+    .empty-state {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      text-align: center;
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: center;
+    }
+    .toast-banner {
+      position: fixed;
+      bottom: 5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--on-surface);
+      color: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-orange-deep);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 60;
+      transition: opacity var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce);
+    }
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* One-Handed Mobile Bottom Quick Bar */
+    .mobile-dock {
+      display: none;
+      position: fixed;
+      bottom: var(--space-sm);
+      left: var(--space-sm);
+      right: var(--space-sm);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-orange-deep);
+      padding: 6px;
+      z-index: 50;
+      gap: 6px;
+      justify-content: space-around;
+      align-items: center;
+    }
+    .dock-btn {
+      flex: 1;
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      border: none;
+      background: transparent;
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .dock-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .source-footer {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .pinned-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-sm);
+        padding-bottom: 5.75rem;
+        gap: var(--space-md);
+      }
+      .hero-card, .control-deck, .pinned-panel, .rules-panel {
+        padding: var(--space-md);
+      }
+      .control-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .mobile-dock {
+        display: flex;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero-card" aria-label="Handbook header">
+      <div class="hero-top">
+        <div class="hero-title-wrap">
+          <div class="kicker-row">
+            <span class="kicker-badge">Cosmic v83 Internal Reference</span>
+            <span class="kicker-badge kicker-green">GM Tier &amp; ID Lookup</span>
+          </div>
+          <h1 class="display">Cosmic v83 <em>MapleStory</em> GM Handbook</h1>
+          <p class="hero-sub">One-handed mobile and desktop command builder, equipment &amp; item ID catalog, mob/boss spawner, map warps, and character customization rules.</p>
+        </div>
+        <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+          <button type="button" class="btn btn-ghost" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle dark mode">
+            <span id="theme-icon" aria-hidden="true"></span>
+            <span id="theme-label">Dark Mode</span>
+          </button>
+          <button type="button" class="btn btn-primary" onclick="jumpToPinned()">
+            <span aria-hidden="true">&#9733;</span>
+            <span>Pinned (<span id="top-pin-count">0</span>)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="kpi-grid" aria-label="Catalog coverage">
+      <div class="kpi-card">
+        <span class="kpi-label">Indexed Entries</span>
+        <span class="kpi-value accent-orange" id="kpi-total">0</span>
+        <span class="kpi-caption">v83 source records</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Active Matches</span>
+        <span class="kpi-value accent-green" id="kpi-matches">0</span>
+        <span class="kpi-caption" id="kpi-scope-caption">Current tab</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Target IGN</span>
+        <span class="kpi-value" id="kpi-ign">Player</span>
+        <span class="kpi-caption">Injected into commands</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Pinned / Copied</span>
+        <span class="kpi-value" id="kpi-pinned">0</span>
+        <span class="kpi-caption">Saved across sessions</span>
+      </div>
+    </section>
+
+    <section class="control-deck" aria-label="Search and command builder controls">
+      <div class="control-row">
+        <div class="field-group">
+          <label class="field-label" for="search-input">Search Name, ID, Command, or Map</label>
+          <input id="search-input" class="input-pill" type="search" placeholder="Try 1002357, Zakum, !spawn, Henesys, Ilbi..." oninput="handleSearchInput(this.value)">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="ign-input">Target Player IGN</label>
+          <input id="ign-input" class="input-pill" type="text" value="MapleGM" placeholder="Character IGN" oninput="handleIgnInput(this.value)">
+        </div>
+        <div class="field-group">
+          <span class="field-label">Search Scope</span>
+          <div class="segmented" role="group" aria-label="Search scope toggle">
+            <button type="button" class="seg-btn active" id="scope-tab-btn" onclick="setSearchScope('tab')">This Tab</button>
+            <button type="button" class="seg-btn" id="scope-all-btn" onclick="setSearchScope('all')">All Catalogs</button>
+          </div>
+        </div>
+      </div>
+
+      <nav class="cat-strip" id="cat-strip" aria-label="Handbook categories"></nav>
+
+      <div class="subfilter-row">
+        <div class="chip-wrap" id="subfilter-chips" role="group" aria-label="Subcategory filters"></div>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="clearFilters()">Reset Filters</button>
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+      <section aria-label="Catalog results">
+        <div id="special-rules-slot"></div>
+        <div class="catalog-grid" id="catalog-grid"></div>
+      </section>
+
+      <aside class="pinned-panel" id="pinned-section" aria-label="Pinned and copied IDs">
+        <div class="pinned-head">
+          <h2 class="pinned-title">Pinned &amp; Copied</h2>
+          <button type="button" class="btn btn-ghost btn-sm" id="export-pins-btn" onclick="exportPinnedText()">Export .txt</button>
+        </div>
+        <p class="entry-desc">Quick-tap any entry to copy its GM command or ID. Pin favorites here for multi-step events and player support.</p>
+        <div class="pinned-list" id="pinned-list"></div>
+        <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" style="flex:1;" onclick="copyAllPinned()">Copy All</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="clear-pins-btn" onclick="clearAllPins(this)">Clear Tray</button>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="source-footer">
+      <span>Sources: Cosmic v83 String.wz excerpts (Accessory, Cap, Cape, Cash, Coat, Etc, Face, Gender, Hair, Job, Longcoat, Map, Mob, Pants, Ring, Shoes, Skill, Taming, Use, Weapon) and Commands.txt.</span>
+      <span>Sprites: Self-contained v83 pixel-vector icons matching MapleStory Database &amp; Maplemaps silhouettes.</span>
+    </footer>
+  </main>
+
+  <nav class="mobile-dock" aria-label="One-handed mobile navigation">
+    <button type="button" class="dock-btn active" id="dock-browse" onclick="mobileNav('browse')">Catalog</button>
+    <button type="button" class="dock-btn" id="dock-search" onclick="mobileNav('search')">Search</button>
+    <button type="button" class="dock-btn" id="dock-pins" onclick="mobileNav('pins')">Pinned (<span id="dock-pin-count">0</span>)</button>
+    <button type="button" class="dock-btn" id="dock-theme" onclick="toggleTheme()">Theme</button>
+  </nav>
+
+  <div class="toast-banner" id="toast-banner" role="status" aria-live="polite"></div>
+
+  <api-shim></api-shim>
+  <script>
+    // --- Category Definitions ---
+    const CATEGORIES = [
+      { id: 'commands', label: 'GM Commands', icon: 'cmd' },
+      { id: 'equip', label: 'Equipment', icon: 'cap' },
+      { id: 'usecash', label: 'Use & Cash', icon: 'use' },
+      { id: 'etcsetup', label: 'Etc & Taming', icon: 'etc' },
+      { id: 'mobmap', label: 'Mobs & Maps', icon: 'mob' },
+      { id: 'style', label: 'Gender / Hair / Face', icon: 'face' },
+      { id: 'jobskill', label: 'Jobs & Skills', icon: 'skill' }
+    ];
+
+    // --- Grounded v83 Cosmic Dataset ---
+    const ENTRIES = [
+      // GM COMMANDS
+      { id: `@help`, name: `@help / @commands`, cat: `commands`, sub: `Common`, sprite: `cmd`, cmd: `@help`, desc: `Show available player commands.` },
+      { id: `@online`, name: `@online`, cat: `commands`, sub: `Common`, sprite: `cmd`, cmd: `@online`, desc: `Show all online players on the server.` },
+      { id: `@dispose`, name: `@dispose`, cat: `commands`, sub: `Common`, sprite: `cmd`, cmd: `@dispose`, desc: `Dispose stuck NPC chat state.` },
+      { id: `@bosshp`, name: `@bosshp / @mobhp`, cat: `commands`, sub: `Common`, sprite: `cmd`, cmd: `@bosshp`, desc: `Show remaining HP of bosses or mobs on current map.` },
+      { id: `@rates`, name: `@rates / @showrates`, cat: `commands`, sub: `Common`, sprite: `cmd`, cmd: `@showrates`, desc: `Show world and character EXP/Meso/Drop rates.` },
+      { id: `@str`, name: `@str / @dex / @int / @luk`, cat: `commands`, sub: `Common`, sprite: `cmd`, cmd: `@str 50`, desc: `Assign available AP directly into primary stats.` },
+      { id: `@whatdropsfrom`, name: `@whatdropsfrom`, cat: `commands`, sub: `Donator`, sprite: `cmd`, cmd: `@whatdropsfrom Zakum`, desc: `Show what items drop from a specified mob.` },
+      { id: `@whodrops`, name: `@whodrops`, cat: `commands`, sub: `Donator`, sprite: `cmd`, cmd: `@whodrops Ilbi`, desc: `Show which monsters drop a specified item.` },
+      { id: `@goto`, name: `@goto`, cat: `commands`, sub: `Donator`, sprite: `map`, cmd: `@goto henesys`, desc: `Warp to a predefined town or hub map.` },
+      { id: `!hide`, name: `!hide / !unhide`, cat: `commands`, sub: `JrGM`, sprite: `cmd`, cmd: `!hide`, desc: `Toggle invisibility from regular players.` },
+      { id: `!item`, name: `!item <id> [qty]`, cat: `commands`, sub: `JrGM`, sprite: `use`, cmd: `!item 1002357 1`, desc: `Spawn an item directly into your inventory.` },
+      { id: `!drop`, name: `!drop <id> [qty]`, cat: `commands`, sub: `JrGM`, sprite: `use`, cmd: `!drop 2070006 1`, desc: `Drop an item onto the ground at your position.` },
+      { id: `!warp`, name: `!warp <mapId>`, cat: `commands`, sub: `JrGM`, sprite: `map`, cmd: `!warp 100000000`, desc: `Warp yourself to the target map ID.` },
+      { id: `!warphere`, name: `!warphere <ign>`, cat: `commands`, sub: `JrGM`, sprite: `map`, cmd: `!warphere {IGN}`, desc: `Summon target player to your current map.` },
+      { id: `!warpto`, name: `!warpto <ign>`, cat: `commands`, sub: `JrGM`, sprite: `map`, cmd: `!warpto {IGN}`, desc: `Warp yourself to target player location.` },
+      { id: `!job`, name: `!job <jobId>`, cat: `commands`, sub: `JrGM`, sprite: `skill`, cmd: `!job 112`, desc: `Change job class ID for yourself or target.` },
+      { id: `!level`, name: `!level <lvl>`, cat: `commands`, sub: `JrGM`, sprite: `skill`, cmd: `!level 200`, desc: `Set character level directly (or !levelpro step by step).` },
+      { id: `!maxstat`, name: `!maxstat / !maxskill`, cat: `commands`, sub: `JrGM`, sprite: `skill`, cmd: `!maxstat`, desc: `Max out all stats or all job skills.` },
+      { id: `!search`, name: `!search <query>`, cat: `commands`, sub: `JrGM`, sprite: `cmd`, cmd: `!search Zakum`, desc: `Search String.wz entries in-game.` },
+      { id: `!jail`, name: `!jail / !unjail`, cat: `commands`, sub: `JrGM`, sprite: `cmd`, cmd: `!jail {IGN}`, desc: `Move a player to jail or release them.` },
+      { id: `!spawn`, name: `!spawn <mobId> [qty]`, cat: `commands`, sub: `GM`, sprite: `mob`, cmd: `!spawn 8800000 1`, desc: `Spawn mob(s) at your current coordinates.` },
+      { id: `!givenx`, name: `!givenx <ign> <amt>`, cat: `commands`, sub: `GM`, sprite: `use`, cmd: `!givenx {IGN} 10000`, desc: `Grant NX cash points (also !givems, !givevp, !giverp).` },
+      { id: `!face`, name: `!face / !hair <ign> <id>`, cat: `commands`, sub: `GM`, sprite: `face`, cmd: `!hair {IGN} 30250`, desc: `Change face or hair ID of target player.` },
+      { id: `!ban`, name: `!ban / !unban <ign>`, cat: `commands`, sub: `GM`, sprite: `cmd`, cmd: `!ban {IGN}`, desc: `Ban or unban a player account.` },
+      { id: `!killall`, name: `!killall`, cat: `commands`, sub: `GM`, sprite: `mob`, cmd: `!killall`, desc: `Eliminate all monsters on the current map.` },
+      { id: `!notice`, name: `!notice <msg>`, cat: `commands`, sub: `GM`, sprite: `cmd`, cmd: `!notice Server event starting!`, desc: `Broadcast a blue notice message to the server.` },
+      { id: `!reloaddrops`, name: `!reloaddrops / !reloadmap`, cat: `commands`, sub: `GM`, sprite: `cmd`, cmd: `!reloaddrops`, desc: `Reload drop tables, portals, shops, events, or current map.` },
+      { id: `!proitem`, name: `!proitem <id> <stat>`, cat: `commands`, sub: `SuperGM`, sprite: `weapon`, cmd: `!proitem 1382053 500`, desc: `Spawn an item with custom boosted stats.` },
+      { id: `!zakum`, name: `!zakum / !horntail / !pinkbean`, cat: `commands`, sub: `SuperGM`, sprite: `boss`, cmd: `!horntail`, desc: `Spawn major endgame bosses (!pap, !pianus, !cake) at location.` },
+      { id: `!exprate`, name: `!exprate / !mesorate / !droprate`, cat: `commands`, sub: `SuperGM`, sprite: `cmd`, cmd: `!exprate 4`, desc: `Adjust live world EXP, Meso, Drop, or Boss Drop rates.` },
+      { id: `!itemvac`, name: `!itemvac / !forcevac`, cat: `commands`, sub: `SuperGM`, sprite: `use`, cmd: `!itemvac`, desc: `Vacuum all drops on the current map.` },
+      { id: `!showpackets`, name: `!showpackets / !debug`, cat: `commands`, sub: `Developer`, sprite: `cmd`, cmd: `!showpackets`, desc: `Toggle received packet logging and debug console tools.` },
+      { id: `!saveall`, name: `!saveall`, cat: `commands`, sub: `Admin`, sprite: `cmd`, cmd: `!saveall`, desc: `Force save all online characters to database.` },
+      { id: `!setgmlevel`, name: `!setgmlevel <ign> <lvl>`, cat: `commands`, sub: `Admin`, sprite: `cmd`, cmd: `!setgmlevel {IGN} 3`, desc: `Set GM privilege tier of a player.` },
+      { id: `!shutdown`, name: `!shutdown / !dcall`, cat: `commands`, sub: `Admin`, sprite: `cmd`, cmd: `!shutdown`, desc: `Safely shut down the server or disconnect all players.` },
+
+      // EQUIPMENT (Cap, Accessory, Coat, Longcoat, Pants, Shoes, Cape, Ring, Weapon)
+      { id: `1002357`, name: `Zakum Helmet`, cat: `equip`, sub: `Cap / Hat`, sprite: `cap`, cmd: `!item 1002357 1`, desc: `Iconic boss helm from Zakum (variants 1002390 / 1002430).` },
+      { id: `1002140`, name: `Wizet Invincible Hat`, cat: `equip`, sub: `Cap / Hat`, sprite: `cap`, cmd: `!item 1002140 1`, desc: `Classic GM-tier Wizet cap.` },
+      { id: `1002186`, name: `Transparent Hat`, cat: `equip`, sub: `Cap / Hat`, sprite: `cap`, cmd: `!item 1002186 1`, desc: `Shows your hairstyle while keeping hat stats.` },
+      { id: `1002419`, name: `Mark of the Beta`, cat: `equip`, sub: `Cap / Hat`, sprite: `cap`, cmd: `!item 1002419 1`, desc: `Vintage MapleStory Beta tester bandana.` },
+      { id: `1002513`, name: `Maple Party Hat`, cat: `equip`, sub: `Cap / Hat`, sprite: `cap`, cmd: `!item 1002513 1`, desc: `Anniversary Maple party cap (also Maple Hat 1002508–1002511).` },
+      { id: `1002675`, name: `Antellion Miter`, cat: `equip`, sub: `Cap / Hat`, sprite: `cap`, cmd: `!item 1002675 1`, desc: `Restored headpiece of the Antellion Guard; extends lifeforce and magic power.` },
+      { id: `1002824`, name: `Noob Hat`, cat: `equip`, sub: `Cap / Hat`, sprite: `cap`, cmd: `!item 1002824 1`, desc: `From the early days of Maple Island! Relive the past with this authentic Noob hat.` },
+      { id: `1003001`, name: `Chaos Metallic Helmet`, cat: `equip`, sub: `Cap / Hat`, sprite: `cap`, cmd: `!item 1003001 1`, desc: `Late-v83 Chaos metallic headgear.` },
+      { id: `1122000`, name: `Horntail Necklace`, cat: `equip`, sub: `Accessory`, sprite: `acc`, cmd: `!item 1122000 1`, desc: `Endgame pendant dropped by Horntail.` },
+      { id: `1122007`, name: `Spiegelmann's Necklace`, cat: `equip`, sub: `Accessory`, sprite: `acc`, cmd: `!item 1122007 1`, desc: `Monster Carnival reward pendant (Chaos version: 1122058).` },
+      { id: `1122014`, name: `Silver Deputy Star`, cat: `equip`, sub: `Accessory`, sprite: `acc`, cmd: `!item 1122014 1`, desc: `Badge of honor given by Lita Lawless for defending New Leaf City.` },
+      { id: `1122017`, name: `Pendant of the Spirit`, cat: `equip`, sub: `Accessory`, sprite: `acc`, cmd: `!item 1122017 1`, desc: `Grants +10% EXP (1hr), +20% EXP (2hr), up to +30% extra EXP while equipped.` },
+      { id: `1122039`, name: `Mind of Maple Necklace`, cat: `equip`, sub: `Accessory`, sprite: `acc`, cmd: `!item 1122039 1`, desc: `Brings luck and hope; progresses from Bronze (1122040) to Silver (1122046) and Golden (1122052).` },
+      { id: `1122059`, name: `Mark of Naricain`, cat: `equip`, sub: `Accessory`, sprite: `acc`, cmd: `!item 1122059 1`, desc: `Token given to those who found favor with the demon Naricain.` },
+      { id: `1022042`, name: `Scouter`, cat: `equip`, sub: `Accessory`, sprite: `acc`, cmd: `!item 1022042 1`, desc: `Classic eye accessory; also Spectrum Goggles (1022082) and Raccoon Mask (1022058).` },
+      { id: `1032031`, name: `Timeless Earrings`, cat: `equip`, sub: `Accessory`, sprite: `acc`, cmd: `!item 1032031 1`, desc: `Leveling endgame earrings (Transparent Earrings: 1032024).` },
+      { id: `1132004`, name: `Black Belt`, cat: `equip`, sub: `Accessory`, sprite: `acc`, cmd: `!item 1132004 1`, desc: `Top Mu Lung Dojo belt tier (White 1132000 to Black 1132004; Immortal Pharaoh Belt: 1132013).` },
+      { id: `1142008`, name: `Pink Bean Slayer Medal`, cat: `equip`, sub: `Medal`, sprite: `medal`, cmd: `!item 1142008 1`, desc: `Boss vanquisher medal (Horntail Slayer: 1142007, Maple Idol: 1142006).` },
+      { id: `1142120`, name: `Maple Explorer Medal`, cat: `equip`, sub: `Medal`, sprite: `medal`, cmd: `!item 1142120 1`, desc: `Continent explorer completion medal (Beginner–Master: 1142107–1142110).` },
+      { id: `1041047`, name: `Red Steal`, cat: `equip`, sub: `Coat / Pants`, sprite: `coat`, cmd: `!item 1041047 1`, desc: `Female topwear (1041047–1041050) paired with Neos Pants (1060109–1060111).` },
+      { id: `1052163`, name: `Reverse Prinsid`, cat: `equip`, sub: `Longcoat`, sprite: `coat`, cmd: `!item 1052163 1`, desc: `Leveling Reverse overall (also Ultimate Agent Suit 1052167, Chaos Armor 1052213).` },
+      { id: `1060115`, name: `Transparent Bottom (M)`, cat: `equip`, sub: `Coat / Pants`, sprite: `coat`, cmd: `!item 1060115 1`, desc: `Hides bottom equip while preserving its stats.` },
+      { id: `1072276`, name: `Booster Shoes`, cat: `equip`, sub: `Shoes`, sprite: `shoes`, cmd: `!item 1072276 1`, desc: `High-mobility shoes; also Black Windshoes (1072074) and Blue Dragon Boots (1072273).` },
+      { id: `1102095`, name: `Veamoth Wings`, cat: `equip`, sub: `Cape`, sprite: `cape`, cmd: `!item 1102095 1`, desc: `Angelic wing cape (Sachiel Wings 1102096, Janus Wings 1102097, Green Gaia Cape 1102087).` },
+      { id: `1112117`, name: `Rainbow Label Ring`, cat: `equip`, sub: `Ring`, sprite: `ring`, cmd: `!item 1112117 1`, desc: `Features character name in rainbow banner (White Cloud: 1112116, Pink Candy: 1112114).` },
+      { id: `1322059`, name: `Cosmic Scepter`, cat: `equip`, sub: `Weapon`, sprite: `weapon`, cmd: `!item 1322059 1`, desc: `Glimmer Man's custom mace with an antimatter core.` },
+      { id: `1382053`, name: `Celestial Staff`, cat: `equip`, sub: `Weapon`, sprite: `weapon`, cmd: `!item 1382053 1`, desc: `Glimmer Man's custom staff containing concentrated chaos magic.` },
+      { id: `1432045`, name: `Sunspear`, cat: `equip`, sub: `Weapon`, sprite: `weapon`, cmd: `!item 1432045 1`, desc: `Glimmer Man's custom spear with blazing red sun power.` },
+      { id: `1462040`, name: `Maple Nishada`, cat: `equip`, sub: `Weapon`, sprite: `weapon`, cmd: `!item 1462040 1`, desc: `Maple anniversary crossbow (Maple Soul Spear: 1432040, Maple Belzet: 1422029).` },
+      { id: `1472100`, name: `Astaroth Claw`, cat: `equip`, sub: `Weapon`, sprite: `weapon`, cmd: `!item 1472100 1`, desc: `Astaroth dark energy weapon series (Wand 1372058, Staff 1382080, Bow 1452085, Gun 1492048).` },
+      { id: `1702246`, name: `Ghost Weapon`, cat: `equip`, sub: `Weapon`, sprite: `weapon`, cmd: `!item 1702246 1`, desc: `Cash weapon cover equippable over all weapons.` },
+
+      // USE & CASH ITEMS
+      { id: `2040025`, name: `Scroll for Helmet for INT 60%`, cat: `usecash`, sub: `Scrolls`, sprite: `scroll`, cmd: `!item 2040025 10`, desc: `Success 60%, INT +2 on headwear (Vega's Spell compatible).` },
+      { id: `2040030`, name: `Scroll for Helmet for DEX 30%`, cat: `usecash`, sub: `Scrolls`, sprite: `scroll`, cmd: `!item 2040030 10`, desc: `Success 30%, DEX +3; 50% destroy chance on fail.` },
+      { id: `2041041`, name: `Dark Scroll for Cape for LUK 30%`, cat: `usecash`, sub: `Scrolls`, sprite: `scroll`, cmd: `!item 2041041 10`, desc: `Success 30%, LUK +3 on capes; 50% destroy rate on fail.` },
+      { id: `2043807`, name: `Scroll for Staff for Magic Att. 15%`, cat: `usecash`, sub: `Scrolls`, sprite: `scroll`, cmd: `!item 2043807 10`, desc: `Success 15%, Magic Attack +5, INT +3, Magic DEF +1.` },
+      { id: `2049211`, name: `Dark Scroll for Accessory for MP 30%`, cat: `usecash`, sub: `Scrolls`, sprite: `scroll`, cmd: `!item 2049211 10`, desc: `Success 30%, MaxMP +30 on Pendants, Belts, Rings.` },
+      { id: `2070006`, name: `Ilbi Throwing-Stars`, cat: `usecash`, sub: `Ammo`, sprite: `star`, cmd: `!item 2070006 1`, desc: `Level 10, Attack +27 rechargeable throwing stars (Hwabi: 2070007, Subi: 2070000).` },
+      { id: `2061004`, name: `Diamond Arrow for Crossbow`, cat: `usecash`, sub: `Ammo`, sprite: `star`, cmd: `!item 2061004 2000`, desc: `Crossbow arrows, Attack +4.` },
+      { id: `2101001`, name: `Summoning Crimson Balrog`, cat: `usecash`, sub: `Summon`, sprite: `use`, cmd: `!item 2101001 5`, desc: `Monster sack that summons a Crimson Balrog (Mushmom: 2101000, Yeti & Pepe: 2101003).` },
+      { id: `2280003`, name: `[Skill Book] Maple Warrior`, cat: `usecash`, sub: `Books`, sprite: `book`, cmd: `!item 2280003 1`, desc: `Unlocks 4th-job Maple Warrior skill for all classes.` },
+      { id: `2290093`, name: `[Mastery Book] Assassinate 30`, cat: `usecash`, sub: `Books`, sprite: `book`, cmd: `!item 2290093 1`, desc: `Raises Shadower Assassinate master level to 30 (50% rate).` },
+      { id: `2290111`, name: `[Mastery Book] Time Leap 30`, cat: `usecash`, sub: `Books`, sprite: `book`, cmd: `!item 2290111 1`, desc: `Raises Buccaneer Time Leap master level to 30 (50% rate).` },
+      { id: `2388018`, name: `Manon Card`, cat: `usecash`, sub: `Monster Cards`, sprite: `use`, cmd: `!item 2388018 1`, desc: `Monster Book card; increases Meso drop rate in Leafre Forest (Griffey: 2388019).` },
+      { id: `5152034`, name: `NLC Face Coupon (VIP)`, cat: `usecash`, sub: `Cash Coupons`, sprite: `cash`, cmd: `!item 5152034 1`, desc: `Choose a custom face at NLC Plastic Surgery (REG random: 5152033).` },
+      { id: `5153000`, name: `Henesys Skin Coupon`, cat: `usecash`, sub: `Cash Coupons`, sprite: `cash`, cmd: `!item 5153000 1`, desc: `Change skin tone at Henesys Skin-Care.` },
+      { id: `5160006`, name: `Sparkling Eyes Expression`, cat: `usecash`, sub: `Cash Coupons`, sprite: `face`, cmd: `!item 5160006 1`, desc: `Bindable KeyConfig facial expression (5160000–5160014).` },
+      { id: `5180000`, name: `Water of Life`, cat: `usecash`, sub: `Pet Skills`, sprite: `cash`, cmd: `!item 5180000 1`, desc: `Reawakens a pet doll back to life; pair with Pet Name Tag (5170000).` },
+      { id: `5190003`, name: `Automatic Pick-Up Skill`, cat: `usecash`, sub: `Pet Skills`, sprite: `cash`, cmd: `!item 5190003 1`, desc: `Enables pets to pick up items/mesos in area (HP Charge: 5190001, MP: 5190006).` },
+      { id: `5200002`, name: `Gold Sack of Mesos`, cat: `usecash`, sub: `Cash Coupons`, sprite: `cash`, cmd: `!item 5200002 1`, desc: `Contains large amount of mesos (Lv. 15+); Bronze 5200000, Silver 5200001.` },
+      { id: `5211002`, name: `Special 2x EXP Coupon (5 days)`, cat: `usecash`, sub: `Cash Coupons`, sprite: `cash`, cmd: `!item 5211002 1`, desc: `Earn 2x EXP from all monsters for 5 days.` },
+
+      // ETC & TAMING
+      { id: `4031898`, name: `Ancient Armor`, cat: `etcsetup`, sub: `Ritual / Quest`, sprite: `etc`, cmd: `!item 4031898 1`, desc: `Broken Bosshunter Armor restored via magic ritual with Ridley's Book (4031900).` },
+      { id: `4031899`, name: `Ancient Greaves`, cat: `etcsetup`, sub: `Ritual / Quest`, sprite: `etc`, cmd: `!item 4031899 1`, desc: `Broken Bosshunter Greaves requiring spell components to restore.` },
+      { id: `4031900`, name: `Ridley's Book of Rituals`, cat: `etcsetup`, sub: `Ritual / Quest`, sprite: `book`, cmd: `!item 4031900 1`, desc: `How-to arcane ritual guide for restoring ancient gear.` },
+      { id: `4160022`, name: `Pet Command Guide : Baby Dragon`, cat: `etcsetup`, sub: `Pet Guides`, sprite: `book`, cmd: `!item 4160022 1`, desc: `Double-click to view Baby Dragon pet commands (Turkey: 4160020, Black Dragon: 4160024).` },
+      { id: `1912005`, name: `Saddle`, cat: `etcsetup`, sub: `Taming / Mounts`, sprite: `etc`, cmd: `!item 1912005 1`, desc: `Base mount saddle required alongside Hog/Silver Mane/Red Draco.` },
+      { id: `1902021`, name: `Robot Mount`, cat: `etcsetup`, sub: `Taming / Mounts`, sprite: `etc`, cmd: `!item 1902021 1`, desc: `Lv. 70+ mount item (Robot Cover: 1912014).` },
+      { id: `1902036`, name: `Maple Racing Car`, cat: `etcsetup`, sub: `Taming / Mounts`, sprite: `etc`, cmd: `!item 1902036 1`, desc: `Lv. 70+ racing car mount (Cover: 1912029, Pink Scooter Key: 1912031).` },
+
+      // MOBS & MAPS
+      { id: `6130101`, name: `Mushmom`, cat: `mobmap`, sub: `Mobs`, sprite: `mob`, cmd: `!spawn 6130101 1`, desc: `Classic Henesys field mini-boss (Zombie Mushmom: 6300005).` },
+      { id: `5130100`, name: `Drake`, cat: `mobmap`, sub: `Mobs`, sprite: `mob`, cmd: `!spawn 5130100 5`, desc: `Sleepywood dungeon drake (Red Drake 6130100, Ice Drake 6230600, Dark Drake 6230601).` },
+      { id: `8130100`, name: `Jr. Balrog`, cat: `mobmap`, sub: `Bosses`, sprite: `boss`, cmd: `!spawn 8130100 1`, desc: `Cursed Sanctuary boss (Crimson Balrog: 8150000, Balrog: 8830000).` },
+      { id: `8180000`, name: `Manon`, cat: `mobmap`, sub: `Bosses`, sprite: `boss`, cmd: `!spawn 8180000 1`, desc: `Leafre Dragon Forest guardian (Griffey: 8180001).` },
+      { id: `8190003`, name: `Skelegon`, cat: `mobmap`, sub: `Mobs`, sprite: `mob`, cmd: `!spawn 8190003 5`, desc: `High-level Leafre Dragon Nest mob (Skelosaurus: 8190004).` },
+      { id: `8810018`, name: `Horntail`, cat: `mobmap`, sub: `Bosses`, sprite: `boss`, cmd: `!spawn 8810018 1`, desc: `Leafre Cave of Life raid boss (or !horntail).` },
+      { id: `8820000`, name: `Pink Bean`, cat: `mobmap`, sub: `Bosses`, sprite: `boss`, cmd: `!spawn 8820000 1`, desc: `Temple of Time endgame boss (variant 8820001, or !pinkbean).` },
+      { id: `9420541`, name: `Targa`, cat: `mobmap`, sub: `Bosses`, sprite: `boss`, cmd: `!spawn 9420541 1`, desc: `Malaysia Theme Park boss (Scarlion Boss: 9420546).` },
+      { id: `8220011`, name: `Aufheben`, cat: `mobmap`, sub: `Bosses`, sprite: `boss`, cmd: `!spawn 8220011 1`, desc: `Neo Tokyo / Zipangu boss (Dunas: 8220010, Oberon: 8220012, Nibelung: 8220013).` },
+      { id: `10000`, name: `Mushroom Town (Maple Road)`, cat: `mobmap`, sub: `Maps`, sprite: `map`, cmd: `!warp 10000`, desc: `Maple Island beginner town (Amherst: 1000000, Southperry: 60000).` },
+      { id: `100000000`, name: `Henesys (Victoria Road)`, cat: `mobmap`, sub: `Maps`, sprite: `map`, cmd: `!warp 100000000`, desc: `Primary Victoria Island archer & social hub (Market: 100000100).` },
+      { id: `105040300`, name: `Sleepywood (Dungeon)`, cat: `mobmap`, sub: `Maps`, sprite: `map`, cmd: `!warp 105040300`, desc: `Center Victoria dungeon hub (Balrog's Tomb: 105100300).` },
+      { id: `130000000`, name: `Ereve (Empress' Road)`, cat: `mobmap`, sub: `Maps`, sprite: `map`, cmd: `!warp 130000000`, desc: `Cygnus Knights capital island (Rien / Snow Island: 140000000).` },
+      { id: `200000000`, name: `Orbis (Ossyria)`, cat: `mobmap`, sub: `Maps`, sprite: `map`, cmd: `!warp 200000000`, desc: `Ossyria sky hub & station (Tower 20th Floor: 200080200).` },
+      { id: `240060200`, name: `Horntail's Cave (Leafre)`, cat: `mobmap`, sub: `Maps`, sprite: `map`, cmd: `!warp 240060200`, desc: `Cave of Life boss arena (Leafre Dragon Forest I: 240030100).` },
+      { id: `250000000`, name: `Mu Lung`, cat: `mobmap`, sub: `Maps`, sprite: `map`, cmd: `!warp 250000000`, desc: `Martial arts mountain town (Herb Town: 251000000).` },
+      { id: `680000210`, name: `Amoria — Saint Maple Altar`, cat: `mobmap`, sub: `Maps`, sprite: `map`, cmd: `!warp 680000210`, desc: `Amoria wedding & event district (Crimsonwood Hall of Mastery: 610030010).` },
+
+      // GENDER / HAIR / FACE
+      { id: `0`, name: `Gender: Male (0)`, cat: `style`, sub: `Gender`, sprite: `face`, cmd: `0`, desc: `Male character gender flag. Governs male-only equips (1000xxx, 1010xxx, 1060xxx) and 30xxx hair.` },
+      { id: `1`, name: `Gender: Female (1)`, cat: `style`, sub: `Gender`, sprite: `face`, cmd: `1`, desc: `Female character gender flag. Governs female-only equips (1001xxx, 1011xxx, 1061xxx) and 31xxx/34xxx hair.` },
+      { id: `30180`, name: `Black Mane (M Hair)`, cat: `style`, sub: `Hair`, sprite: `hair`, cmd: `!hair {IGN} 30180`, desc: `Base Black (30180) to Brown (30187) via +0..+7 color offset.` },
+      { id: `30250`, name: `Black Afro (Big)`, cat: `style`, sub: `Hair`, sprite: `hair`, cmd: `!hair {IGN} 30250`, desc: `Classic big Afro (30250 Black through 30257 Brown).` },
+      { id: `30910`, name: `Black Jun Pyo Hair`, cat: `style`, sub: `Hair`, sprite: `hair`, cmd: `!hair {IGN} 30910`, desc: `Curly Jun Pyo style (30910–30917).` },
+      { id: `31790`, name: `Black Princessa (F Hair)`, cat: `style`, sub: `Hair`, sprite: `hair`, cmd: `!hair {IGN} 31790`, desc: `Female Princessa cut (31790–31797).` },
+      { id: `33040`, name: `Black Aran Cut`, cat: `style`, sub: `Hair`, sprite: `hair`, cmd: `!hair {IGN} 33040`, desc: `Aran hero hairstyle (33040–33047; Female Aran Hair: 34050).` },
+      { id: `20303`, name: `Dramatic Face (Green)`, cat: `style`, sub: `Face`, sprite: `face`, cmd: `!face {IGN} 20303`, desc: `Male face series (20303–20313). Change 3rd digit for eye lens color.` },
+      { id: `21218`, name: `Athena's Grace (Red)`, cat: `style`, sub: `Face`, sprite: `face`, cmd: `!face {IGN} 21218`, desc: `Female face series (21214–21225; Hera's Radiance: 21219).` },
+
+      // JOBS & SKILLS
+      { id: `0`, name: `Beginner`, cat: `jobskill`, sub: `Jobs`, sprite: `skill`, cmd: `!job 0`, desc: `Starting Adventurer job (Skill: Three Snails 0001000, Recovery 0001001, Nimble Feet 0001002).` },
+      { id: `112`, name: `Hero (Warrior)`, cat: `jobskill`, sub: `Jobs`, sprite: `weapon`, cmd: `!job 112`, desc: `100 Warrior -> 110 Fighter -> 111 Crusader -> 112 Hero.` },
+      { id: `122`, name: `Paladin (Warrior)`, cat: `jobskill`, sub: `Jobs`, sprite: `weapon`, cmd: `!job 122`, desc: `100 Warrior -> 120 Page -> 121 White Knight -> 122 Paladin.` },
+      { id: `132`, name: `Dark Knight (Warrior)`, cat: `jobskill`, sub: `Jobs`, sprite: `weapon`, cmd: `!job 132`, desc: `100 Warrior -> 130 Spearman -> 131 Dragon Knight -> 132 Dark Knight.` },
+      { id: `212`, name: `F/P Archmage`, cat: `jobskill`, sub: `Jobs`, sprite: `skill`, cmd: `!job 212`, desc: `200 Magician -> 210 FP Wizard -> 211 FP Mage -> 212 FP Archmage.` },
+      { id: `222`, name: `I/L Archmage`, cat: `jobskill`, sub: `Jobs`, sprite: `skill`, cmd: `!job 222`, desc: `200 Magician -> 220 IL Wizard -> 221 IL Mage -> 222 IL Archmage.` },
+      { id: `232`, name: `Bishop`, cat: `jobskill`, sub: `Jobs`, sprite: `skill`, cmd: `!job 232`, desc: `200 Magician -> 230 Cleric -> 231 Priest -> 232 Bishop.` },
+      { id: `312`, name: `Bow Master`, cat: `jobskill`, sub: `Jobs`, sprite: `skill`, cmd: `!job 312`, desc: `300 Bowman -> 310 Hunter -> 311 Ranger -> 312 Bow Master.` },
+      { id: `322`, name: `Crossbow Master`, cat: `jobskill`, sub: `Jobs`, sprite: `skill`, cmd: `!job 322`, desc: `300 Bowman -> 320 Crossbowman -> 321 Sniper -> 322 Crossbow Master.` },
+      { id: `412`, name: `Night Lord`, cat: `jobskill`, sub: `Jobs`, sprite: `star`, cmd: `!job 412`, desc: `400 Thief -> 410 Assassin -> 411 Hermit -> 412 Night Lord.` },
+      { id: `422`, name: `Shadower`, cat: `jobskill`, sub: `Jobs`, sprite: `star`, cmd: `!job 422`, desc: `400 Thief -> 420 Bandit -> 421 Chief Bandit -> 422 Shadower.` },
+      { id: `512`, name: `Buccaneer`, cat: `jobskill`, sub: `Jobs`, sprite: `skill`, cmd: `!job 512`, desc: `500 Pirate -> 510 Brawler -> 511 Marauder -> 512 Buccaneer.` },
+      { id: `522`, name: `Corsair`, cat: `jobskill`, sub: `Jobs`, sprite: `skill`, cmd: `!job 522`, desc: `500 Pirate -> 520 Gunslinger -> 521 Outlaw -> 522 Corsair.` },
+      { id: `910`, name: `Super GM (900 / 910)`, cat: `jobskill`, sub: `Jobs`, sprite: `cmd`, cmd: `!job 910`, desc: `GM (900), Super GM (910), Maple Leaf Brigadier (800).` },
+      { id: `0000008`, name: `Follow the Lead`, cat: `jobskill`, sub: `Skills`, sprite: `skill`, cmd: `0000008`, desc: `Allows leading up to 3 pets at once (Chair Mastery: 0000100, Legendary Spirit: 0001003, Monster Rider: 0001004).` },
+      { id: `1321000`, name: `Maple Warrior`, cat: `jobskill`, sub: `Skills`, sprite: `skill`, cmd: `1321000`, desc: `Party all-stat boost (also 2121000, 4121000, Aran 21121000).` },
+      { id: `9101002`, name: `GM Holy Symbol`, cat: `jobskill`, sub: `Skills`, sprite: `skill`, cmd: `9101002`, desc: `Super GM buff suite: Heal+Dispel (9101000), Super Haste (9101001), Bless (9101003), Hide (9101004), Resurrection (9101005).` },
+      { id: `10001005`, name: `Echo of Hero`, cat: `jobskill`, sub: `Skills`, sprite: `skill`, cmd: `10001005`, desc: `Increases weapon & magic attack for nearby players (2hr cooldown).` }
+    ];
+
+    const SUBFILTERS = {
+      commands: [`All`, `Common`, `Donator`, `JrGM`, `GM`, `SuperGM`, `Developer`, `Admin`],
+      equip: [`All`, `Cap / Hat`, `Accessory`, `Medal`, `Coat / Pants`, `Longcoat`, `Shoes`, `Cape`, `Ring`, `Weapon`],
+      usecash: [`All`, `Scrolls`, `Ammo`, `Summon`, `Books`, `Monster Cards`, `Cash Coupons`, `Pet Skills`],
+      etcsetup: [`All`, `Ritual / Quest`, `Pet Guides`, `Taming / Mounts`],
+      mobmap: [`All`, `Mobs`, `Bosses`, `Maps`],
+      style: [`All`, `Gender`, `Hair`, `Face`],
+      jobskill: [`All`, `Jobs`, `Skills`]
+    };
+
+    const HAIR_COLORS = [
+      { offset: `+0`, name: `Black`, hex: `var(--sprite-ink)` },
+      { offset: `+1`, name: `Red`, hex: `var(--sprite-orange-dark)` },
+      { offset: `+2`, name: `Orange`, hex: `var(--sprite-orange)` },
+      { offset: `+3`, name: `Blonde`, hex: `var(--sprite-gold)` },
+      { offset: `+4`, name: `Green`, hex: `var(--sprite-green)` },
+      { offset: `+5`, name: `Blue`, hex: `var(--sprite-blue)` },
+      { offset: `+6`, name: `Purple`, hex: `var(--sprite-purple)` },
+      { offset: `+7`, name: `Brown`, hex: `var(--data-4)` }
+    ];
+
+    // --- App State ---
+    let activeCat = `commands`;
+    let activeSub = `All`;
+    let searchQuery = ``;
+    let searchScope = `tab`;
+    let targetIgn = `MapleGM`;
+    let currentTheme = `light`;
+    let pinnedItems = [];
+    let calcBaseHair = 30180;
+    let calcOffset = 0;
+
+    // --- Crisp Self-Contained MapleStory v83 Pixel-Vector Sprites ---
+    function getSpriteSvg(kind) {
+      const sprites = {
+        cmd: `<svg width="36" height="36" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3" fill="var(--sprite-orange)"/><path d="M5 6l2.5 2L5 10M8.5 10H11" stroke="var(--sprite-cream)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`,
+        cap: `<svg width="36" height="36" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10c0-3.5 2.2-6 5-6s5 2.5 5 6H3z" fill="var(--sprite-orange)" stroke="var(--sprite-ink)" stroke-width="1.2"/><rect x="2" y="10" width="12" height="2.5" rx="1" fill="var(--sprite-gold)" stroke="var(--sprite-ink)" stroke-width="1.1"/><circle cx="8" cy="7.5" r="1.4" fill="var(--sprite-cream)"/></svg>`,
+        acc: `<svg width="36" height="36" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4c0 4 1.8 6 4 6s4-2 4-6" fill="none" stroke="var(--sprite-gold-dark)" stroke-width="1.5"/><polygon points="8,7 11,10.5 8,14 5,10.5" fill="var(--sprite-blue)" stroke="var(--sprite-ink)" stroke-width="1.1"/></svg>`,
+        medal: `<svg width="36" height="36" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2h2l1 4-2 .5L5 2zm6 0H9L8 6l2 .5L11 2z" fill="var(--sprite-orange)"/><circle cx="8" cy="10" r="4" fill="var(--sprite-gold)" stroke="var(--sprite-ink)" stroke-width="1.1"/><circle cx="8" cy="10" r="1.5" fill="var(--sprite-cream)"/></svg>`,
+        coat: `<svg width="36" height="36" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l4 1.5L12 3l2 3-2 1.5V13H4V7.5L2 6l2-3z" fill="var(--sprite-blue)" stroke="var(--sprite-ink)" stroke-width="1.1"/><rect x="7" y="5" width="2" height="7" fill="var(--sprite-cream)"/></svg>`,
+        shoes: `<svg width="36" height="36" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4h4v5l4 1.5V13H3.5V4z" fill="var(--sprite-orange-dark)" stroke="var(--sprite-ink)" stroke-width="1.1"/><rect x="3.5" y="11" width="8.5" height="2" fill="var(--sprite-gold)"/></svg>`,
+        cape: `<svg width="36" height="36" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h6l2.5 10.5L8 12l-5.5 1.5L5 3z" fill="var(--sprite-green)" stroke="var(--sprite-ink)" stroke-width="1.1"/><path d="M6.5 3h3l1 7-2.5-.8-2.5.8 1-7z" fill="var(--sprite-cream)" opacity="0.5"/></svg>`,
+        ring: `<svg width="36" height="36" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="9.5" r="4" fill="none" stroke="var(--sprite-gold)" stroke-width="2.2"/><polygon points="8,2 10.5,5 8,7 5.5,5" fill="var(--sprite-blue)" stroke="var(--sprite-ink)" stroke-width="1"/></svg>`,
+        weapon: `<svg width="36" height="36" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 2.5l1 1-6.5 6.5-1-1 6.5-6.5z" fill="var(--sprite-blue)" stroke="var(--sprite-ink)" stroke-width="1"/><path d="M4.5 9.5l2 2M3 13l2-2" stroke="var(--sprite-gold-dark)" stroke-width="2" stroke-linecap="round"/></svg>`,
+        scroll: `<svg width="36" height="36" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3" width="9" height="10" rx="2" fill="var(--sprite-cream)" stroke="var(--sprite-ink)" stroke-width="1.1"/><rect x="3" y="2.5" width="10" height="2.2" rx="1" fill="var(--sprite-orange)"/><rect x="3" y="11.3" width="10" height="2.2" rx="1" fill="var(--sprite-orange)"/><line x1="6" y1="7" x2="10" y2="7" stroke="var(--sprite-orange-dark)" stroke-width="1.3"/></svg>`,
+        star: `<svg width="36" height="36" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1.5 9.8,6.2 14.5,8 9.8,9.8 8,14.5 6.2,9.8 1.5,8 6.2,6.2" fill="var(--sprite-blue)" stroke="var(--sprite-ink)" stroke-width="1.1"/><circle cx="8" cy="8" r="1.5" fill="var(--sprite-cream)"/></svg>`,
+        book: `<svg width="36" height="36" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2.5" width="10" height="11" rx="1.5" fill="var(--sprite-green)" stroke="var(--sprite-ink)" stroke-width="1.1"/><rect x="5" y="4.5" width="6" height="3" fill="var(--sprite-gold)"/><line x1="4.5" y1="2.5" x2="4.5" y2="13.5" stroke="var(--sprite-green-dark)" stroke-width="1.5"/></svg>`,
+        use: `<svg width="36" height="36" viewBox="0 0 16 16" aria-hidden="true"><rect x="6.5" y="2" width="3" height="2.5" fill="var(--sprite-gold-dark)"/><circle cx="8" cy="9.5" r="4.5" fill="var(--sprite-blue)" stroke="var(--sprite-ink)" stroke-width="1.1"/><circle cx="6.5" cy="8" r="1.2" fill="var(--sprite-cream)"/></svg>`,
+        cash: `<svg width="36" height="36" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="4" width="12" height="8" rx="2" fill="var(--sprite-purple)" stroke="var(--sprite-ink)" stroke-width="1.1"/><circle cx="8" cy="8" r="2.2" fill="var(--sprite-gold)"/></svg>`,
+        etc: `<svg width="36" height="36" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2L10 5.5 13.5 5 11.5 8.5 13.5 11 10 11 8 14 6 11 2.5 11 4.5 8.5 2.5 5 6 5.5z" fill="var(--sprite-orange)" stroke="var(--sprite-ink)" stroke-width="1.1"/></svg>`,
+        mob: `<svg width="36" height="36" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5C3 4.8 5 3 8 3s5 1.8 5 5.5H3z" fill="var(--sprite-orange)" stroke="var(--sprite-ink)" stroke-width="1.1"/><rect x="4.5" y="8.5" width="7" height="4.5" rx="1.5" fill="var(--sprite-cream)" stroke="var(--sprite-ink)" stroke-width="1.1"/><circle cx="6.5" cy="10.5" r="0.8" fill="var(--sprite-ink)"/><circle cx="9.5" cy="10.5" r="0.8" fill="var(--sprite-ink)"/></svg>`,
+        boss: `<svg width="36" height="36" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4l2.5 2L8 3l2.5 3L13 4l-1 8H4L3 4z" fill="var(--sprite-purple)" stroke="var(--sprite-ink)" stroke-width="1.1"/><circle cx="6.5" cy="9" r="1" fill="var(--sprite-gold)"/><circle cx="9.5" cy="9" r="1" fill="var(--sprite-gold)"/></svg>`,
+        map: `<svg width="36" height="36" viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="12" rx="5" ry="2" fill="var(--sprite-blue-dark)"/><ellipse cx="8" cy="7.5" rx="3.5" ry="5" fill="var(--sprite-blue)" stroke="var(--sprite-cream)" stroke-width="1.2"/></svg>`,
+        face: `<svg width="36" height="36" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="var(--sprite-cream)" stroke="var(--sprite-ink)" stroke-width="1.1"/><circle cx="6" cy="7.5" r="1" fill="var(--sprite-ink)"/><circle cx="10" cy="7.5" r="1" fill="var(--sprite-ink)"/><path d="M6.5 10.5q1.5 1.2 3 0" stroke="var(--sprite-orange-dark)" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>`,
+        hair: `<svg width="36" height="36" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 9c0-3.8 2.2-6 5-6s5 2.2 5 6l-1.5 2.5-1.5-2-2 1.5-2-1.5-1.5 2L3 9z" fill="var(--sprite-orange-dark)" stroke="var(--sprite-ink)" stroke-width="1.1"/></svg>`,
+        skill: `<svg width="36" height="36" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2.5" fill="var(--sprite-green)" stroke="var(--sprite-ink)" stroke-width="1.1"/><polygon points="8,4 10,8 8.5,8 10,12 6,7.5 7.5,7.5" fill="var(--sprite-gold)"/></svg>`
+      };
+      return sprites[kind] || sprites.cmd;
+    }
+
+    // --- Persistence Helpers ---
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            activeCat,
+            activeSub,
+            searchScope,
+            targetIgn,
+            currentTheme,
+            pinnedItems,
+            calcBaseHair,
+            calcOffset
+          });
+        }
+      } catch (err) {
+        // Ignore persistence errors silently in standalone view
+      }
+    }
+
+    async function loadAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            if (saved.activeCat) activeCat = saved.activeCat;
+            if (saved.activeSub) activeSub = saved.activeSub;
+            if (saved.searchScope) searchScope = saved.searchScope;
+            if (typeof saved.targetIgn === `string`) targetIgn = saved.targetIgn;
+            if (saved.currentTheme === `dark` || saved.currentTheme === `light`) currentTheme = saved.currentTheme;
+            if (Array.isArray(saved.pinnedItems)) pinnedItems = saved.pinnedItems;
+            if (typeof saved.calcBaseHair === `number`) calcBaseHair = saved.calcBaseHair;
+            if (typeof saved.calcOffset === `number`) calcOffset = saved.calcOffset;
+          }
+        }
+      } catch (err) {
+        // Fallback to defaults
+      }
+    }
+
+    // --- Hoisted Interactive Handlers ---
+    function applyTheme() {
+      document.documentElement.setAttribute(`data-theme`, currentTheme);
+      const labelEl = document.getElementById(`theme-label`);
+      const iconEl = document.getElementById(`theme-icon`);
+      if (labelEl) labelEl.textContent = currentTheme === `dark` ? `Light Mode` : `Dark Mode`;
+      if (iconEl) iconEl.innerHTML = currentTheme === `dark` ? `&#9728;` : `&#9790;`;
+    }
+
+    function toggleTheme() {
+      currentTheme = currentTheme === `dark` ? `light` : `dark`;
+      applyTheme();
+      saveAppState();
+    }
+
+    function selectCategory(catId) {
+      activeCat = catId;
+      activeSub = `All`;
+      renderCategories();
+      renderSubfilters();
+      renderSpecialRules();
+      renderCatalog();
+      saveAppState();
+    }
+
+    function selectSubfilter(sub) {
+      activeSub = sub;
+      renderSubfilters();
+      renderCatalog();
+      saveAppState();
+    }
+
+    function handleSearchInput(val) {
+      searchQuery = val.trim().toLowerCase();
+      renderCatalog();
+    }
+
+    function handleIgnInput(val) {
+      targetIgn = val.trim() || `Player`;
+      const kpiIgn = document.getElementById(`kpi-ign`);
+      if (kpiIgn) kpiIgn.textContent = targetIgn;
+      renderCatalog();
+      renderPinned();
+      saveAppState();
+    }
+
+    function setSearchScope(scope) {
+      searchScope = scope;
+      const tabBtn = document.getElementById(`scope-tab-btn`);
+      const allBtn = document.getElementById(`scope-all-btn`);
+      if (tabBtn) tabBtn.classList.toggle(`active`, scope === `tab`);
+      if (allBtn) allBtn.classList.toggle(`active`, scope === `all`);
+      const cap = document.getElementById(`kpi-scope-caption`);
+      if (cap) cap.textContent = scope === `all` ? `Across all catalogs` : `Current tab`;
+      renderCatalog();
+      saveAppState();
+    }
+
+    function clearFilters() {
+      searchQuery = ``;
+      activeSub = `All`;
+      const sInput = document.getElementById(`search-input`);
+      if (sInput) sInput.value = ``;
+      renderSubfilters();
+      renderCatalog();
+      saveAppState();
+    }
+
+    function formatCommand(cmdStr) {
+      return cmdStr.replace(/\{IGN\}/g, targetIgn || `Player`);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById(`toast-banner`);
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add(`show`);
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(function() {
+        toast.classList.remove(`show`);
+      }, 1900);
+    }
+
+    function copyTextFallback(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(function() {});
+      } else {
+        const ta = document.createElement(`textarea`);
+        ta.value = text;
+        ta.style.position = `fixed`;
+        ta.style.opacity = `0`;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand(`copy`); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    }
+
+    function getUid(item) {
+      return `${item.cat}::${item.id}`;
+    }
+
+    function findByUid(uid) {
+      return ENTRIES.find(function(e) { return getUid(e) === uid || e.id === uid; });
+    }
+
+    function copyEntry(uid) {
+      const item = findByUid(uid);
+      if (!item) return;
+      const resolved = formatCommand(item.cmd);
+      copyTextFallback(resolved);
+      showToast(`Copied: ${resolved}`);
+    }
+
+    function togglePin(uid) {
+      const item = findByUid(uid);
+      const label = item ? item.id : uid;
+      const idx = pinnedItems.indexOf(uid);
+      if (idx === -1) {
+        pinnedItems.unshift(uid);
+        showToast(`Pinned ${label}`);
+      } else {
+        pinnedItems.splice(idx, 1);
+        showToast(`Unpinned ${label}`);
+      }
+      renderCatalog();
+      renderPinned();
+      saveAppState();
+    }
+
+    function removePin(uid) {
+      pinnedItems = pinnedItems.filter(function(id) { return id !== uid; });
+      renderCatalog();
+      renderPinned();
+      saveAppState();
+    }
+
+    function copyAllPinned() {
+      if (!pinnedItems.length) {
+        showToast(`Pin an ID or command first`);
+        return;
+      }
+      const lines = pinnedItems.map(function(uid) {
+        const item = findByUid(uid);
+        return item ? `${item.name} -> ${formatCommand(item.cmd)}` : uid;
+      }).join(`\n`);
+      copyTextFallback(lines);
+      showToast(`Copied ${pinnedItems.length} pinned entries`);
+    }
+
+    function exportPinnedText() {
+      if (!pinnedItems.length) {
+        showToast(`Pin entries before exporting`);
+        return;
+      }
+      const content = pinnedItems.map(function(uid) {
+        const item = findByUid(uid);
+        return item ? `[${item.id}] ${item.name}: ${formatCommand(item.cmd)}` : uid;
+      }).join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `cosmic_v83_pinned_ids.txt`
+        });
+        showToast(`Exported cosmic_v83_pinned_ids.txt`);
+      } else {
+        copyTextFallback(content);
+        showToast(`Copied export text to clipboard`);
+      }
+    }
+
+    function clearAllPins(btn) {
+      if (!pinnedItems.length) return;
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Tap again to clear`;
+        setTimeout(function() {
+          if (btn) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Clear Tray`;
+          }
+        }, 3000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Clear Tray`;
+      }
+      pinnedItems = [];
+      renderCatalog();
+      renderPinned();
+      saveAppState();
+      showToast(`Cleared pinned tray`);
+    }
+
+    function jumpToPinned() {
+      const el = document.getElementById(`pinned-section`);
+      if (el) el.scrollIntoView({ behavior: `smooth` });
+    }
+
+    function mobileNav(mode) {
+      const browseBtn = document.getElementById(`dock-browse`);
+      const searchBtn = document.getElementById(`dock-search`);
+      const pinsBtn = document.getElementById(`dock-pins`);
+      [browseBtn, searchBtn, pinsBtn].forEach(function(b) {
+        if (b) b.classList.remove(`active`);
+      });
+      if (mode === `search`) {
+        if (searchBtn) searchBtn.classList.add(`active`);
+        const s = document.getElementById(`search-input`);
+        if (s) { s.scrollIntoView({ behavior: `smooth`, block: `center` }); s.focus(); }
+      } else if (mode === `pins`) {
+        if (pinsBtn) pinsBtn.classList.add(`active`);
+        jumpToPinned();
+      } else {
+        if (browseBtn) browseBtn.classList.add(`active`);
+        const c = document.getElementById(`cat-strip`);
+        if (c) c.scrollIntoView({ behavior: `smooth` });
+      }
+    }
+
+    function updateHairCalcBase(val) {
+      const num = parseInt(val, 10);
+      if (!isNaN(num)) calcBaseHair = num - (num % 10);
+      renderSpecialRules();
+      saveAppState();
+    }
+
+    function updateHairCalcOffset(offset) {
+      calcOffset = offset;
+      renderSpecialRules();
+      saveAppState();
+    }
+
+    function copyCalcHair() {
+      const fullId = calcBaseHair + calcOffset;
+      const cmd = `!hair ${targetIgn || `Player`} ${fullId}`;
+      copyTextFallback(cmd);
+      showToast(`Copied: ${cmd}`);
+    }
+
+    // --- Render Functions ---
+    function renderCategories() {
+      const strip = document.getElementById(`cat-strip`);
+      if (!strip) return;
+      strip.innerHTML = CATEGORIES.map(function(c) {
+        const count = ENTRIES.filter(function(e) { return e.cat === c.id; }).length;
+        const activeCls = c.id === activeCat ? ` active` : ``;
+        return `<button type="button" class="cat-pill${activeCls}" onclick="selectCategory('${c.id}')">
+          <span>${c.label}</span>
+          <span class="cat-count">${count}</span>
+        </button>`;
+      }).join(``);
+    }
+
+    function renderSubfilters() {
+      const wrap = document.getElementById(`subfilter-chips`);
+      if (!wrap) return;
+      const subs = SUBFILTERS[activeCat] || [`All`];
+      wrap.innerHTML = subs.map(function(s) {
+        const cls = s === activeSub ? ` active` : ``;
+        return `<button type="button" class="sub-chip${cls}" onclick="selectSubfilter('${s}')">${s}</button>`;
+      }).join(``);
+    }
+
+    function renderSpecialRules() {
+      const slot = document.getElementById(`special-rules-slot`);
+      if (!slot) return;
+      if (activeCat === `style`) {
+        const finalHair = calcBaseHair + calcOffset;
+        const swatches = HAIR_COLORS.map(function(h, i) {
+          const isSel = i === calcOffset;
+          const border = isSel ? `border:2px solid var(--primary);` : `border:1px solid var(--outline-variant);`;
+          return `<button type="button" class="swatch-pill" style="cursor:pointer; ${border}" onclick="updateHairCalcOffset(${i})">
+            <span style="width:12px; height:12px; border-radius:999px; background:${h.hex}; display:inline-block;"></span>
+            <span>${h.offset} ${h.name}</span>
+          </button>`;
+        }).join(``);
+        slot.innerHTML = `<section class="rules-panel" aria-label="Gender, Hair, and Face Rules">
+          <h2 class="rules-title">v83 Hair Color Offset &amp; Gender Rule Builder</h2>
+          <p class="entry-desc">Gender <strong>0 = Male</strong> (30xxx hair, 20xxx face) and <strong>1 = Female</strong> (31xxx/34xxx hair, 21xxx face). Hair IDs share a base ending in <strong>0</strong> plus a <strong>+0 to +7</strong> color digit.</p>
+          <div class="swatch-grid">${swatches}</div>
+          <div class="hair-calc">
+            <div class="field-group" style="flex:1; min-width:160px;">
+              <label class="field-label" for="hair-base-input">Base Hair ID (e.g. 30180, 31790)</label>
+              <input id="hair-base-input" class="input-pill" type="number" step="10" value="${calcBaseHair}" onchange="updateHairCalcBase(this.value)">
+            </div>
+            <div style="display:grid; gap:4px;">
+              <span class="field-label">Calculated Command</span>
+              <code class="cmd-preview">!hair ${targetIgn || `Player`} ${finalHair}</code>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="copyCalcHair()">Copy !hair</button>
+          </div>
+        </section>`;
+      } else if (activeCat === `jobskill`) {
+        slot.innerHTML = `<section class="rules-panel" aria-label="Job ID Advancement Rule">
+          <h2 class="rules-title">Cosmic v83 Job Advancement ID Hierarchy</h2>
+          <p class="entry-desc">Adventurer classes follow a strict numeric tree: <strong>x00</strong> (1st Job) &rarr; <strong>x10 / x20 / x30</strong> (2nd Job) &rarr; <strong>x11 / x21 / x31</strong> (3rd Job) &rarr; <strong>x12 / x22 / x32</strong> (4th Job). Skill IDs begin with the matching Job ID prefix (e.g. <code>2121001</code> Big Bang belongs to F/P Archmage <code>212</code>).</p>
+        </section>`;
+      } else {
+        slot.innerHTML = ``;
+      }
+    }
+
+    function getFilteredEntries() {
+      return ENTRIES.filter(function(item) {
+        if (searchScope === `tab`) {
+          if (item.cat !== activeCat) return false;
+          if (activeSub !== `All` && item.sub !== activeSub) return false;
+        }
+        if (searchQuery) {
+          const hay = `${item.id} ${item.name} ${item.sub} ${item.desc} ${item.cmd}`.toLowerCase();
+          if (!hay.includes(searchQuery)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById(`catalog-grid`);
+      if (!grid) return;
+      const items = getFilteredEntries();
+
+      const totalEl = document.getElementById(`kpi-total`);
+      const matchEl = document.getElementById(`kpi-matches`);
+      if (totalEl) totalEl.textContent = String(ENTRIES.length);
+      if (matchEl) matchEl.textContent = String(items.length);
+
+      if (!items.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">
+          <strong>No matching v83 entries found</strong>
+          <span class="entry-desc">Try switching search scope to All Catalogs or resetting your active filter.</span>
+          <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="setSearchScope('all')">Search All Catalogs</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="clearFilters()">Reset Filters</button>
+          </div>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(function(item) {
+        const uid = getUid(item);
+        const isPinned = pinnedItems.indexOf(uid) !== -1;
+        const resolvedCmd = formatCommand(item.cmd);
+        return `<article class="entry-card">
+          <div class="entry-head">
+            <div class="sprite-well">${getSpriteSvg(item.sprite)}</div>
+            <div class="entry-meta">
+              <div class="entry-tags">
+                <span class="id-badge">${item.id}</span>
+                <span class="cat-tag">${item.sub}</span>
+              </div>
+              <h3 class="entry-title">${item.name}</h3>
+            </div>
+          </div>
+          <p class="entry-desc">${item.desc}</p>
+          <code class="cmd-preview">${resolvedCmd}</code>
+          <div class="entry-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="copyEntry('${uid}')">Copy Cmd</button>
+            <button type="button" class="btn btn-ghost btn-sm pin-btn${isPinned ? ` pinned` : ``}" onclick="togglePin('${uid}')" aria-label="Pin ${item.name}" title="${isPinned ? `Unpin` : `Pin to tray`}">
+              ${isPinned ? `&#9733;` : `&#9734;`}
+            </button>
+          </div>
+        </article>`;
+      }).join(``);
+    }
+
+    function renderPinned() {
+      const list = document.getElementById(`pinned-list`);
+      const kpiPin = document.getElementById(`kpi-pinned`);
+      const topPin = document.getElementById(`top-pin-count`);
+      const dockPin = document.getElementById(`dock-pin-count`);
+      const count = String(pinnedItems.length);
+      if (kpiPin) kpiPin.textContent = count;
+      if (topPin) topPin.textContent = count;
+      if (dockPin) dockPin.textContent = count;
+      if (!list) return;
+
+      if (!pinnedItems.length) {
+        list.innerHTML = `<div class="empty-state">
+          <strong>Tray is empty</strong>
+          <span class="entry-desc">Tap the star on any item, mob, map, or command card to pin it for quick reuse.</span>
+        </div>`;
+        return;
+      }
+
+      list.innerHTML = pinnedItems.map(function(uid) {
+        const item = findByUid(uid);
+        if (!item) return ``;
+        const resolved = formatCommand(item.cmd);
+        return `<div class="pinned-item">
+          <div class="pinned-item-top">
+            <span class="pinned-item-name">${item.name}</span>
+            <div style="display:flex; gap:var(--space-sm);">
+              <button type="button" class="btn btn-ghost btn-sm" onclick="copyEntry('${uid}')">Copy</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="removePin('${uid}')" aria-label="Remove ${item.name}">&times;</button>
+            </div>
+          </div>
+          <code class="pinned-item-code">${resolved}</code>
+        </div>`;
+      }).join(``);
+    }
+
+    async function initApp() {
+      await loadAppState();
+      applyTheme();
+      const ignInput = document.getElementById(`ign-input`);
+      if (ignInput) ignInput.value = targetIgn;
+      const kpiIgn = document.getElementById(`kpi-ign`);
+      if (kpiIgn) kpiIgn.textContent = targetIgn;
+      const tabBtn = document.getElementById(`scope-tab-btn`);
+      const allBtn = document.getElementById(`scope-all-btn`);
+      if (tabBtn) tabBtn.classList.toggle(`active`, searchScope === `tab`);
+      if (allBtn) allBtn.classList.toggle(`active`, searchScope === `all`);
+
+      renderCategories();
+      renderSubfilters();
+      renderSpecialRules();
+      renderCatalog();
+      renderPinned();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
