@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="dashboard">
   <meta name="design-style" content="sticker">
-  <title>Cosmic v83 MapleStory — GM Command &amp; ID Handbook</title>
+  <title>MapleStory (v83) — GM Command &amp; ID Handbook</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -801,10 +801,10 @@
       <div class="hero-top">
         <div class="hero-title-wrap">
           <div class="kicker-row">
-            <span class="kicker-badge">Cosmic v83 Internal Reference</span>
+            <span class="kicker-badge">MapleStory v83 Internal Reference</span>
             <span class="kicker-badge kicker-green">GM Tier &amp; ID Lookup</span>
           </div>
-          <h1 class="display">Cosmic v83 <em>MapleStory</em> GM Handbook</h1>
+          <h1 class="display">v83 <em>MapleStory</em> GM Handbook</h1>
           <p class="hero-sub">One-handed mobile and desktop command builder, equipment &amp; item ID catalog, mob/boss spawner, map warps, and character customization rules.</p>
         </div>
         <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
@@ -918,7 +918,7 @@
       { id: 'jobskill', label: 'Jobs & Skills', icon: 'skill' }
     ];
 
-    // --- Grounded v83 Cosmic Dataset ---
+    // --- Grounded v83 Dataset ---
     const ENTRIES = [
       // GM COMMANDS
       { id: `@help`, name: `@help / @commands`, cat: `commands`, sub: `Common`, sprite: `cmd`, cmd: `@help`, desc: `Show available player commands.` },
@@ -1469,7 +1469,7 @@
         </section>`;
       } else if (activeCat === `jobskill`) {
         slot.innerHTML = `<section class="rules-panel" aria-label="Job ID Advancement Rule">
-          <h2 class="rules-title">Cosmic v83 Job Advancement ID Hierarchy</h2>
+          <h2 class="rules-title">v83 Job Advancement ID Hierarchy</h2>
           <p class="entry-desc">Adventurer classes follow a strict numeric tree: <strong>x00</strong> (1st Job) &rarr; <strong>x10 / x20 / x30</strong> (2nd Job) &rarr; <strong>x11 / x21 / x31</strong> (3rd Job) &rarr; <strong>x12 / x22 / x32</strong> (4th Job). Skill IDs begin with the matching Job ID prefix (e.g. <code>2121001</code> Big Bang belongs to F/P Archmage <code>212</code>).</p>
         </section>`;
       } else {
